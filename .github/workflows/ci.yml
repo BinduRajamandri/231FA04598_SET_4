@@ -56,4 +56,39 @@ jobs:
         with:
           context: .
           push: ${{ github.event_name == 'push' }}
+          load: ${{ github.event_name == 'pull_request' }}
           tags: ${{ steps.image.outputs.name }}:latest
+
+      - name: Pull published image for smoke test
+        if: github.event_name == 'push'
+        run: docker pull ${{ steps.image.outputs.name }}:latest
+
+      - name: Run container API smoke test
+        shell: bash
+        env:
+          IMAGE_NAME: ${{ steps.image.outputs.name }}:latest
+        run: |
+          set -euo pipefail
+          docker run --detach --rm --name product-return-api --publish 8000:8000 "$IMAGE_NAME"
+          cleanup() {
+            docker stop product-return-api >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+
+          for attempt in $(seq 1 30); do
+            if health=$(curl --silent --fail http://127.0.0.1:8000/health); then
+              break
+            fi
+            sleep 2
+          done
+          if [[ -z "${health:-}" ]]; then
+            docker logs product-return-api
+            exit 1
+          fi
+          printf '%s\n' "$health" | python -c "import json,sys; result=json.load(sys.stdin); assert result['status']=='ok' and result['model_loaded'] is True; print(json.dumps(result))"
+
+          prediction=$(curl --silent --show-error --fail \
+            -H 'Content-Type: application/json' \
+            -d '{"order_id":"ORD01501","product_category":"Electronics","original_price_inr":4280.05,"discount_amount_inr":978.95,"paid_price_inr":3301.1,"promised_delivery_days":4,"actual_delivery_days":5,"historical_customer_rating":1.76,"previous_orders":20,"previous_returns":3,"payment_method":"Card"}' \
+            http://127.0.0.1:8000/predict)
+          printf '%s\n' "$prediction" | python -c "import json,sys; result=json.load(sys.stdin); assert result['predicted_class'] in {'Returned','Not Returned'} and set(result['probabilities'])=={'Returned','Not Returned'}; print(json.dumps(result))"
