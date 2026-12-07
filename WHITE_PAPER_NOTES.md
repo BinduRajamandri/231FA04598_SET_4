@@ -72,7 +72,7 @@ docker run -d -p 8000:8000 --name mlops-container mlops-api
 Invoke-RestMethod http://localhost:8000/health
 ```
 
-Container build/run could not be completed locally because Docker Desktop's Linux engine is unavailable (`dockerDesktopLinuxEngine` named pipe is missing). The API/model behavior itself was verified in-process; see `evidence/docker_build.log` and `evidence/api_test_output.json`. GitHub Actions run #1 is also building the image on its hosted runner.
+Container build/run could not be completed locally because Docker Desktop's Linux engine is unavailable (`dockerDesktopLinuxEngine` named pipe is missing). The API/model behavior itself was verified in-process; see `evidence/docker_build.log` and `evidence/api_test_output.json`. GitHub Actions run #1 built the Docker image successfully on its hosted runner.
 
 ## Task 5: CI/CD with GitHub Actions
 
@@ -84,7 +84,7 @@ python -m pytest -q
 python -c "from app.main import app; print(app.title)"
 ```
 
-These local checks pass. Commit `c89f33d` was pushed to `main` on `https://github.com/BinduRajamandri/231FA04598_SET_4`. GitHub Actions run #1 (ID `47768064646`) passed dependency installation, Ruff, pytest, API import, Buildx setup, and GHCR login; its image build/publish step was in progress when these notes were updated. Live run: `https://github.com/BinduRajamandri/231FA04598_SET_4/actions/runs/47768064646`. The `gh` CLI is not installed, so status was checked using the public GitHub Actions page/API.
+These local checks pass. Commit `c89f33d` was pushed to `main` on `https://github.com/BinduRajamandri/231FA04598_SET_4`. GitHub Actions run #1 (ID `47768064646`) completed successfully: dependencies, Ruff, pytest, API import, Buildx, GHCR login, and Docker image build/publish all passed. Live run: `https://github.com/BinduRajamandri/231FA04598_SET_4/actions/runs/47768064646`. The `gh` CLI is not installed, so status was checked using the public GitHub Actions page/API.
 
 ## Experiment Tracking and Orchestration
 
