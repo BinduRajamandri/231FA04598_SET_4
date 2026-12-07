@@ -1,0 +1,11 @@
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+mlops_env/
+raw_downloads/
+mlruns/
+mlflow.db
+*.py[cod]

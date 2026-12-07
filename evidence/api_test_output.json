@@ -1,0 +1,31 @@
+{
+  "health_status_code": 200,
+  "health": {
+    "service": "product-return-prediction-api",
+    "status": "ok",
+    "model_loaded": true
+  },
+  "predict_status_code": 200,
+  "input_sample": {
+    "order_id": "ORD01501",
+    "product_category": "Electronics",
+    "original_price_inr": 4280.05,
+    "discount_amount_inr": 978.95,
+    "paid_price_inr": 3301.1,
+    "promised_delivery_days": 4,
+    "actual_delivery_days": 5,
+    "historical_customer_rating": 1.76,
+    "previous_orders": 20,
+    "previous_returns": 3,
+    "payment_method": "Card"
+  },
+  "prediction": {
+    "order_id": "ORD01501",
+    "predicted_class": "Not Returned",
+    "probabilities": {
+      "Not Returned": 0.5160923318040913,
+      "Returned": 0.4839076681959087
+    },
+    "latency_ms": 282.481
+  }
+}

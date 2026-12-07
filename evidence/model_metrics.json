@@ -1,0 +1,81 @@
+{
+  "selection_rule": "Highest 5-fold stratified CV weighted F1; test data used for final reporting only.",
+  "winner": "logistic_regression",
+  "winner_test_metrics": {
+    "accuracy": 0.6966666666666667,
+    "precision_weighted": 0.6965535714285714,
+    "recall_weighted": 0.6966666666666667,
+    "f1_weighted": 0.6966023717355169
+  },
+  "models": [
+    {
+      "model": "logistic_regression",
+      "cv_f1_weighted": 0.7176653625567001,
+      "accuracy": 0.6966666666666667,
+      "precision_weighted": 0.6965535714285714,
+      "recall_weighted": 0.6966666666666667,
+      "f1_weighted": 0.6966023717355169,
+      "confusion_matrix": [
+        [
+          114,
+          45
+        ],
+        [
+          46,
+          95
+        ]
+      ],
+      "best_params": {},
+      "run_id": "238baf45b3ad43b5b3da99e282fad778"
+    },
+    {
+      "model": "random_forest",
+      "cv_f1_weighted": 0.6934002973973278,
+      "accuracy": 0.6866666666666666,
+      "precision_weighted": 0.6861888253568053,
+      "recall_weighted": 0.6866666666666666,
+      "f1_weighted": 0.6859370381980207,
+      "confusion_matrix": [
+        [
+          116,
+          43
+        ],
+        [
+          51,
+          90
+        ]
+      ],
+      "best_params": {},
+      "run_id": "a9c9a96b2f8f45c9812f8e75447185e3"
+    },
+    {
+      "model": "gradient_boosting_tuned",
+      "cv_f1_weighted": 0.7096106690043396,
+      "accuracy": 0.71,
+      "precision_weighted": 0.7096412515734581,
+      "recall_weighted": 0.71,
+      "f1_weighted": 0.7094321678321679,
+      "confusion_matrix": [
+        [
+          119,
+          40
+        ],
+        [
+          47,
+          94
+        ]
+      ],
+      "best_params": {
+        "classifier__learning_rate": 0.07,
+        "classifier__max_depth": 2,
+        "classifier__n_estimators": 100
+      },
+      "run_id": "a193b603495e4cc79121d23a6cc357a3"
+    }
+  ],
+  "registered_model": {
+    "name": "ProductReturnClassifier",
+    "version": "3",
+    "alias": "champion"
+  }
+}

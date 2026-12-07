@@ -1,0 +1,34 @@
+2026/12/07 12:20:02 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at C:\Users\Bindu\MLOps_Lab\mlops_env\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+12:20:11.683 | INFO    | prefect - Starting temporary server on http://127.0.0.1:8371
+See https://www.prefect.io/docs/v3/concepts/server#how-to-guides for more information on running a dedicated Prefect server.
+12:21:03.182 | INFO    | Flow run 'brass-bullmastiff' - Beginning flow run 'brass-bullmastiff' for flow 'set-4-product-return-ml-pipeline'
+12:21:04.139 | INFO    | Task run 'load-data-865' - Loaded 1500 rows and 12 columns from C:\Users\Bindu\MLOps_Lab\231FA004598_Set4\data\ecommerce_returns.csv
+12:21:04.154 | INFO    | Task run 'load-data-865' - Finished in state Completed()
+12:21:04.200 | INFO    | Task run 'preprocess-features-c83' - Prepared engineered feature matrix: {'rows': 1500, 'feature_count': 13, 'missing_cells_before_pipeline_imputation': 234}
+12:21:04.213 | INFO    | Task run 'preprocess-features-c83' - Finished in state Completed()
+2026/12/07 12:21:08 WARNING mlflow.sklearn: Saving scikit-learn models in the pickle or cloudpickle format requires exercising caution because these formats rely on Python's object serialization mechanism, which can execute arbitrary code during deserialization. The recommended safe alternative is the 'skops' format. For more information, see: https://scikit-learn.org/stable/model_persistence.html
+2026/12/07 12:21:41 WARNING mlflow.sklearn: Saving scikit-learn models in the pickle or cloudpickle format requires exercising caution because these formats rely on Python's object serialization mechanism, which can execute arbitrary code during deserialization. The recommended safe alternative is the 'skops' format. For more information, see: https://scikit-learn.org/stable/model_persistence.html
+2026/12/07 12:22:11 WARNING mlflow.sklearn: Saving scikit-learn models in the pickle or cloudpickle format requires exercising caution because these formats rely on Python's object serialization mechanism, which can execute arbitrary code during deserialization. The recommended safe alternative is the 'skops' format. For more information, see: https://scikit-learn.org/stable/model_persistence.html
+12:22:25.186 | INFO    | Task run 'train-and-track-models-16e' - MLflow finished runs (sorted by 5-fold CV weighted F1)
+run_id | model | cv_f1 | accuracy | precision_weighted | recall_weighted | f1_weighted
+----------------------------------------------------------------------------------------------------------------------
+238baf45b3ad43b5b3da99e282fad778 | logistic_regression | 0.7177 | 0.6967 | 0.6966 | 0.6967 | 0.6966
+64247c970911490e9f863e9a7dfd83a7 | logistic_regression | 0.7177 | 0.6967 | 0.6966 | 0.6967 | 0.6966
+e5acf6980d2445b5b916aadb241799c3 | logistic_regression | 0.7177 | 0.6967 | 0.6966 | 0.6967 | 0.6966
+a193b603495e4cc79121d23a6cc357a3 | gradient_boosting_tuned | 0.7096 | 0.7100 | 0.7096 | 0.7100 | 0.7094
+95aea7ad053f416e85f1158ad9e8498d | gradient_boosting_tuned | 0.7096 | 0.7100 | 0.7096 | 0.7100 | 0.7094
+e8c5195fdc9f4807b71447fed6c43a53 | gradient_boosting_tuned | 0.7096 | 0.7100 | 0.7096 | 0.7100 | 0.7094
+a9c9a96b2f8f45c9812f8e75447185e3 | random_forest | 0.6934 | 0.6867 | 0.6862 | 0.6867 | 0.6859
+16ff83331fc94e5a854b69f71338747c | random_forest | 0.6934 | 0.6867 | 0.6862 | 0.6867 | 0.6859
+ef02d61be61f4b199ab4a53c94d30089 | random_forest | 0.6934 | 0.6867 | 0.6862 | 0.6867 | 0.6859
+
+Selected by CV: logistic_regression
+Registered model 'ProductReturnClassifier' already exists. Creating a new version of this model...
+2026/12/07 12:22:25 WARNING mlflow.tracking._model_registry.fluent: Run with id 238baf45b3ad43b5b3da99e282fad778 has no artifacts at artifact path 'model', registering model based on models:/m-704207cff187474783d840600847ce06 instead
+Created version '3' of model 'ProductReturnClassifier'.
+12:22:25.544 | INFO    | Task run 'train-and-track-models-16e' - Training selected logistic_regression
+12:22:25.556 | INFO    | Task run 'train-and-track-models-16e' - Finished in state Completed()
+12:22:25.670 | INFO    | Task run 'evaluate-best-model-35a' - Final evaluation metrics: {'accuracy': 0.6966666666666667, 'precision_weighted': 0.6965535714285714, 'recall_weighted': 0.6966666666666667, 'f1_weighted': 0.6966023717355169}
+12:22:25.686 | INFO    | Task run 'evaluate-best-model-35a' - Finished in state Completed()
+12:22:25.762 | INFO    | Flow run 'brass-bullmastiff' - Finished in state Completed()
+12:22:26.822 | INFO    | prefect - Stopping temporary server on http://127.0.0.1:8371

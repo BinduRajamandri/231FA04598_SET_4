@@ -1,0 +1,14 @@
+MLflow finished runs (sorted by 5-fold CV weighted F1)
+run_id | model | cv_f1 | accuracy | precision_weighted | recall_weighted | f1_weighted
+----------------------------------------------------------------------------------------------------------------------
+238baf45b3ad43b5b3da99e282fad778 | logistic_regression | 0.7177 | 0.6967 | 0.6966 | 0.6967 | 0.6966
+64247c970911490e9f863e9a7dfd83a7 | logistic_regression | 0.7177 | 0.6967 | 0.6966 | 0.6967 | 0.6966
+e5acf6980d2445b5b916aadb241799c3 | logistic_regression | 0.7177 | 0.6967 | 0.6966 | 0.6967 | 0.6966
+a193b603495e4cc79121d23a6cc357a3 | gradient_boosting_tuned | 0.7096 | 0.7100 | 0.7096 | 0.7100 | 0.7094
+95aea7ad053f416e85f1158ad9e8498d | gradient_boosting_tuned | 0.7096 | 0.7100 | 0.7096 | 0.7100 | 0.7094
+e8c5195fdc9f4807b71447fed6c43a53 | gradient_boosting_tuned | 0.7096 | 0.7100 | 0.7096 | 0.7100 | 0.7094
+a9c9a96b2f8f45c9812f8e75447185e3 | random_forest | 0.6934 | 0.6867 | 0.6862 | 0.6867 | 0.6859
+16ff83331fc94e5a854b69f71338747c | random_forest | 0.6934 | 0.6867 | 0.6862 | 0.6867 | 0.6859
+ef02d61be61f4b199ab4a53c94d30089 | random_forest | 0.6934 | 0.6867 | 0.6862 | 0.6867 | 0.6859
+
+Selected by CV: logistic_regression

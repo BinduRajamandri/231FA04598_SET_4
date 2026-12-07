@@ -1,0 +1,67 @@
+E-Commerce Product Return Dataset: EDA Summary
+Shape: 1500 rows x 12 columns
+Duplicate rows: 0
+Duplicate order IDs: 0
+
+Column data types:
+order_id                       object
+product_category               object
+original_price_inr            float64
+discount_amount_inr           float64
+paid_price_inr                float64
+promised_delivery_days          int64
+actual_delivery_days            int64
+historical_customer_rating    float64
+previous_orders                 int64
+previous_returns                int64
+payment_method                 object
+return_status                  object
+
+Missing values by column:
+order_id                       0
+product_category              37
+original_price_inr            37
+discount_amount_inr           37
+paid_price_inr                 0
+promised_delivery_days         0
+actual_delivery_days           0
+historical_customer_rating    37
+previous_orders                0
+previous_returns               0
+payment_method                 0
+return_status                  0
+
+Numeric summary:
+       original_price_inr  discount_amount_inr  paid_price_inr  promised_delivery_days  actual_delivery_days  historical_customer_rating  previous_orders  previous_returns
+count            1463.000             1463.000        1500.000                1500.000              1500.000                    1463.000         1500.000          1500.000
+mean             8761.806             2211.596        6550.291                   4.479                 6.549                       3.040           41.294             7.769
+std              5106.009             1990.134        4068.726                   1.697                 3.114                       1.202           22.962             6.804
+min               314.120                1.680         220.700                   2.000                -3.000                       1.000            1.000             0.000
+25%              4266.200              611.625        3038.240                   3.000                 4.000                       1.995           22.000             3.000
+50%              8514.590             1584.620        6039.900                   4.000                 7.000                       3.020           42.000             6.000
+75%             13155.060             3323.395        9551.958                   6.000                 9.000                       4.065           61.000            12.000
+max             17991.180             8781.630       17203.230                   7.000                13.000                       9.000           80.000            32.000
+
+Class distribution:
+return_status
+Not Returned    793
+Returned        707
+
+Numeric outlier counts by 1.5 x IQR rule:
+original_price_inr: 0
+discount_amount_inr: 25
+paid_price_inr: 0
+promised_delivery_days: 0
+actual_delivery_days: 0
+historical_customer_rating: 4
+previous_orders: 0
+previous_returns: 27
+
+Invalid value counts (not including missing values):
+negative_actual_delivery_days: 4
+rating_outside_1_to_5: 4
+discount_exceeds_original_price: 0
+previous_returns_exceed_previous_orders: 0
+
+Engineering notes: discount_percentage, delivery_delay_days, and
+customer_return_frequency are derived from fields available at order time.

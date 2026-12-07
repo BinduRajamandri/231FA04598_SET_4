@@ -1,0 +1,16 @@
+.git
+.github
+.pytest_cache
+.ruff_cache
+.venv
+mlops_env
+__pycache__
+**/__pycache__
+raw_downloads
+data
+evidence
+mlruns
+mlflow.db
+pipelines
+tests
+*.pyc
